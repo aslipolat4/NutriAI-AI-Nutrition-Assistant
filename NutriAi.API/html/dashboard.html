@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriAI Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" cross origin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/toast.css">
+
+</head>
+
+<body>
+
+    <img id="fistikBird" src="images/fistik.png" alt="" class="fistik-flying-bird">
+
+    <div class="dashboard">
+
+
+        <!-- sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <img id="durum" src="images/ask.png" alt="NutriAI Maskot">
+                <h2>NutriAI</h2>
+                <span>Dürüm & Bulut</span>
+            </div>
+
+            <nav>
+                <a id="newChatBtn" class="active">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Yeni Sohbet</span>
+                </a>
+                <a id="historyBtn">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Sohbet Geçmişi</span>
+                </a>
+                <a id="favoriteBtn">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favoriler</span>
+                </a>
+                <a id="healthBtn">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <span>Sağlık Bilgilerim</span>
+                </a>
+                <a id="trackerBtn">
+                    <i class="fa-solid fa-kiwi-bird"></i>
+                    <span>Fıstık'la Takip</span>
+                </a>
+                <a id="settingsBtn">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="profile">
+                    <div class="profile-pic-wrapper" id="profilePicWrapper">
+                        <img id="profilePhoto" alt="Profil fotoğrafı" style="display:none;">
+                        <i id="profileFallback" class="fa-solid fa-circle-user"></i>
+                        <div class="profile-pic-overlay">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                    </div>
+                    <input type="file" id="profilePhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none">
+                    <div>
+                        <h4 id="profileName">Aslı Polat</h4>
+                        <span>NutriAI Kullanıcısı</span>
+                    </div>
+                </div>
+
+                <a id="logoutBtn" class="logout-link">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Çıkış Yap</span>
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- main -->
+
+
+        <main class="main">
+
+            <div class="chatArea" id="chatArea">
+
+                <!-- karşılama ekranı - mesaj yokken bu -->
+                <div class="welcomeScreen" id="welcomeScreen">
+
+                    <img src="images/bunuyukle.gif" />
+
+                    <h1 id="welcomeName">Merhaba Aslı </h1>
+                    <p>Bugün sana nasıl yardımcı olabilirim?</p>
+
+                    <div class="quickCards">
+                        <button class="card">
+
+                            <span>Bugün ne yesem?</span>
+                        </button>
+                        <button class="card">
+
+                            <span>Diyabet rehberi</span>
+                        </button>
+                        <button class="card">
+
+                            <span>Tansiyon hastalığında sakıncalı besinler</span>
+                        </button>
+                        <button class="card">
+
+                            <span>Bilimsel makaleye sor</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- mesajlar buraya eklenecek -->
+                <div class="messages" id="chatBox"></div>
+
+            </div>
+
+            <div class="inputWrapper">
+
+                <!-- Tartı sorgu kutusu - varsayılan gizli -->
+                <div class="scaleBox" id="scaleBox" style="display:none;">
+                    <input type="text" id="scaleFoodName" placeholder="Gıda adı (örn: muz)" autocomplete="off">
+                    <input type="number" id="scaleWeight" placeholder="Gram (örn: 250)" autocomplete="off">
+                    <button id="scaleSubmitBtn">Sorgula</button>
+                    <button id="scaleCancelBtn" class="scale-cancel">✕</button>
+                </div>
+
+                <section class="inputArea">
+                    <button id="attachBtn" title="PDF yükle">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="pdfInput" accept=".pdf" multiple style="display:none">
+                    <button id="scaleToggleBtn" title="Tartıdaki gıdayı sorgula">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </button>
+                    <input id="messageInput" type="text" placeholder="Dürüm ve Bulut'a bir soru sor...">
+                    <button id="sendBtn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </section>
+            </div>
+
+            <!-- ayarlar -->
+            <div id="settingsModal" class="modal-overlay" style="display:none;">
+                <div class="modal-box">
+                    <h2>Ayarlar</h2>
+                    <p>Hesap bilgilerin ve tercihlerin.</p>
+
+                    <div class="settings-info">
+                        <strong>Kullanıcı Adı:</strong> <span id="settingsUsername">-</span>
+                    </div>
+
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="settingDarkMode"> Karanlık Mod
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="settingNotifications" disabled> Bildirimler (yakında)
+                    </label>
+
+                    <div class="modal-buttons">
+                        <button id="closeSettingsBtn" class="btn-cancel">Kapat</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <!-- sağlık bilgilerim  -->
+            <div id="healthModal" class="modal-overlay" style="display:none;">
+                <div class="modal-box">
+                    <h2>Sağlık Bilgilerim</h2>
+                    <p>Sana daha doğru öneriler sunabilmemiz için durumlarını işaretle.</p>
+
+                    <div class="health-metrics-row">
+                        <input type="number" id="healthHeight" placeholder="Boy (cm)" min="50" max="260" autocomplete="off">
+                        <input type="number" id="healthWeight" placeholder="Kilo (kg)" min="2" max="400" autocomplete="off">
+                        <input type="number" id="healthAge" placeholder="Yaş" min="1" max="120" autocomplete="off">
+                    </div>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="hasDiabetes"> Diyabet
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="hasHypertension"> Hipertansiyon
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="hasCeliac"> Çölyak
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="hasGlutenSensitivity"> Gluten Hassasiyeti
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="hasHashimoto"> Haşimato
+                    </label>
+
+                    <textarea id="healthNotes" placeholder="Eklemek istediğin başka bir not var mı?"></textarea>
+
+                    <div class="modal-buttons">
+                        <button id="saveHealthBtn" class="btn-save">Kaydet</button>
+                        <button id="closeHealthBtn" class="btn-cancel">Kapat</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

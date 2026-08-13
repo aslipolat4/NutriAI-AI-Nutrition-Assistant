@@ -1,0 +1,169 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>5dddf360-578d-4ea9-ace0-1d06c0f58235</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Dockerfile\**" />
+    <Content Remove="Dockerfile\**" />
+    <EmbeddedResource Remove="Dockerfile\**" />
+    <None Remove="Dockerfile\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="html\css\dashboard.css" />
+    <Content Include="html\css\register.css" />
+    <Content Include="html\dashboard.html" />
+    <Content Include="html\forgot-password.html" />
+    <Content Include="html\images\ask.png" />
+    <Content Include="html\images\bunuyukle.gif" />
+    <Content Include="html\images\chat ekranı.gif" />
+    <Content Include="html\images\ChatGPT Image 20 Tem 2026 10_34_11.png" />
+    <Content Include="html\images\ChatGPT Image 20 Tem 2026 16_18_31.png" />
+    <Content Include="html\images\durm.png" />
+    <Content Include="html\images\durumbulut.jpeg" />
+    <Content Include="html\uploads\profiles\images.png" />
+    <Content Include="html\images\real.png" />
+    <Content Include="html\images\WhatsApp Image 2026-07-20 at 10.25.37.jpeg" />
+    <Content Include="html\images\yanlıs.png" />
+    <Content Include="html\index.html" />
+    <Content Include="html\js\dashboard.js" />
+    <Content Include="html\register.html" />
+    <Content Include="html\uploads\profiles\1_080a957163854553b6739583ffa11559.png" />
+    <Content Include="html\uploads\profiles\1_0ea040e4efaf443d89e3f3987cd0b45b.jpg" />
+    <Content Include="html\uploads\profiles\1_1abc30e616ba455d929c443311afe10b.png" />
+    <Content Include="html\uploads\profiles\1_98e3acce8495467ba059e2ddf34f5529.webp" />
+    <Content Include="html\uploads\profiles\1_bc9690339aec4e8b8d5edbf6d13702e5.png" />
+    <Content Include="html\uploads\profiles\1_cf5e470f5c5e4941a599174cab922f84.png" />
+    <Content Include="html\uploads\profiles\1_d41c4a26e9a04b769a709b28bef03cf7.png" />
+    <Content Include="html\uploads\shared\03122708_Colyak_Hastaligi_Ogretmenlere_Yonelik_Bilgilendirme_Rehberi.pdf" />
+    <Content Include="html\uploads\shared\10.16919-bozoktip.335813-499923.pdf" />
+    <Content Include="html\uploads\shared\10.46413-boneyusbad.807225-1333742.pdf" />
+    <Content Include="html\uploads\shared\10.47115-jshs.1038544-2139890.pdf" />
+    <Content Include="html\uploads\shared\1001545.pdf" />
+    <Content Include="html\uploads\shared\1003410.pdf" />
+    <Content Include="html\uploads\shared\1003572.pdf" />
+    <Content Include="html\uploads\shared\1004526.pdf" />
+    <Content Include="html\uploads\shared\100477.pdf" />
+    <Content Include="html\uploads\shared\1007755.pdf" />
+    <Content Include="html\uploads\shared\1011809.pdf" />
+    <Content Include="html\uploads\shared\1013802.pdf" />
+    <Content Include="html\uploads\shared\1013826.pdf" />
+    <Content Include="html\uploads\shared\1014094.pdf" />
+    <Content Include="html\uploads\shared\1014098.pdf" />
+    <Content Include="html\uploads\shared\1014172.pdf" />
+    <Content Include="html\uploads\shared\1014207.pdf" />
+    <Content Include="html\uploads\shared\13105801_Colyak_Hasataligi.pdf" />
+    <Content Include="html\uploads\shared\2024-11-29-07-55-24.pdf" />
+    <Content Include="html\uploads\shared\329761.pdf" />
+    <Content Include="html\uploads\shared\347882.pdf" />
+    <Content Include="html\uploads\shared\484621.pdf" />
+    <Content Include="html\uploads\shared\519686.pdf" />
+    <Content Include="html\uploads\shared\557897.pdf" />
+    <Content Include="html\uploads\shared\560a01f5-6eba-449d-abd6-f3b1ea987cff.pdf" />
+    <Content Include="html\uploads\shared\607859.pdf" />
+    <Content Include="html\uploads\shared\667279.pdf" />
+    <Content Include="html\uploads\shared\683107.pdf" />
+    <Content Include="html\uploads\shared\695393 %281%29.pdf" />
+    <Content Include="html\uploads\shared\730657.pdf" />
+    <Content Include="html\uploads\shared\741356.pdf" />
+    <Content Include="html\uploads\shared\751198.pdf" />
+    <Content Include="html\uploads\shared\774395.pdf" />
+    <Content Include="html\uploads\shared\833876.pdf" />
+    <Content Include="html\uploads\shared\844197.pdf" />
+    <Content Include="html\uploads\shared\848751.pdf" />
+    <Content Include="html\uploads\shared\851621.pdf" />
+    <Content Include="html\uploads\shared\871204.pdf" />
+    <Content Include="html\uploads\shared\896999.pdf" />
+    <Content Include="html\uploads\shared\897224.pdf" />
+    <Content Include="html\uploads\shared\897640.pdf" />
+    <Content Include="html\uploads\shared\906.pdf" />
+    <Content Include="html\uploads\shared\908413.pdf" />
+    <Content Include="html\uploads\shared\908663.pdf" />
+    <Content Include="html\uploads\shared\908671.pdf" />
+    <Content Include="html\uploads\shared\912609.pdf" />
+    <Content Include="html\uploads\shared\913877.pdf" />
+    <Content Include="html\uploads\shared\927532.pdf" />
+    <Content Include="html\uploads\shared\931238.pdf" />
+    <Content Include="html\uploads\shared\941226.pdf" />
+    <Content Include="html\uploads\shared\948168.pdf" />
+    <Content Include="html\uploads\shared\959033.pdf" />
+    <Content Include="html\uploads\shared\961379.pdf" />
+    <Content Include="html\uploads\shared\970090.pdf" />
+    <Content Include="html\uploads\shared\971889.pdf" />
+    <Content Include="html\uploads\shared\978317.pdf" />
+    <Content Include="html\uploads\shared\981257.pdf" />
+    <Content Include="html\uploads\shared\983848.pdf" />
+    <Content Include="html\uploads\shared\996137.pdf" />
+    <Content Include="html\uploads\shared\999027.pdf" />
+    <Content Include="html\uploads\shared\admin,+makale-13.pdf" />
+    <Content Include="html\uploads\shared\admin,+makale-2.pdf" />
+    <Content Include="html\uploads\shared\admin,+makale-7.pdf" />
+    <Content Include="html\uploads\shared\colyak-hastaliginda-mikro-besin-ogesi-eksiklikleri-ve-1sjdhaozob.pdf" />
+    <Content Include="html\uploads\shared\ColyakHastalgveGlutensizBeslenme.pdf" />
+    <Content Include="html\uploads\shared\colyakkilavuzu-1668166820Hdr9X.pdf" />
+    <Content Include="html\uploads\shared\Colyakli_Bireylerde_Beslenme.pdf" />
+    <Content Include="html\uploads\shared\Colyak_Ogrencilere_Yonelik_Brosur_Basim.pdf" />
+    <Content Include="html\uploads\shared\diyabet-ve-beslenme.pdf" />
+    <Content Include="html\uploads\shared\Diyabetin-Onlenmesi-ve-Tedavisinde-Kanita-Dayali-Beslenme-Tedavisi-Rehberi-2019-2.pdf" />
+    <Content Include="html\uploads\shared\diyabette-beslenme-tedavisi.pdf" />
+    <Content Include="html\uploads\shared\diyabette-tibbi-beslenme-tedavisi.pdf" />
+    <Content Include="html\uploads\shared\diyabette_beslenme_egitim_kitapcigi.pdf" />
+    <Content Include="html\uploads\shared\DiyabetveSaglikliBeslenmeKitapcigi.pdf" />
+    <Content Include="html\uploads\shared\Diyabet_ve_Beslenme.pdf" />
+    <Content Include="html\uploads\shared\document.pdf" />
+    <Content Include="html\uploads\shared\emine-yildiz.pdf" />
+    <Content Include="html\uploads\shared\Eriskin_SET1_TOPLU.pdf" />
+    <Content Include="html\uploads\shared\FR-HYE-04-719-15.pdf" />
+    <Content Include="html\uploads\shared\FR-HYE-04-719-39.pdf" />
+    <Content Include="html\uploads\shared\GLUTENS-Z-D-YET-ve-GLUTENS-Z-TAR-FLER.pdf" />
+    <Content Include="html\uploads\shared\glutensiz-tarifler-kitapcik.pdf" />
+    <Content Include="html\uploads\shared\glutensiz-tarifler_14092021085135.pdf" />
+    <Content Include="html\uploads\shared\gulsah-bulut.pdf" />
+    <Content Include="html\uploads\shared\haşimato 1.pdf" />
+    <Content Include="html\uploads\shared\haşimato3.pdf" />
+    <Content Include="html\uploads\shared\haşş.pdf" />
+    <Content Include="html\uploads\shared\Hd-yd-49-hipertansiyon-da-beslenme--ve-dash-diyeti-9715.pdf" />
+    <Content Include="html\uploads\shared\hipertansiyonda-beslenme.pdf" />
+    <Content Include="html\uploads\shared\Hipertansiyonun+Önlenmesi+ve+Tedavisinde+Beslenme_+Güncel+Yaklaşımlar.pdf" />
+    <Content Include="html\uploads\shared\hipertensiyonbeslenme.pdf" />
+    <Content Include="html\uploads\shared\ijms-23-05144-v2.pdf" />
+    <Content Include="html\uploads\shared\PulmonerHipertansiyonBeslenme.pdf" />
+    <Content Include="html\uploads\shared\TARÇIN - 2019-20 sayısı - Nihai basım kopyası_aa4a654803b549089fcfe36e74c03552.pdf" />
+    <Content Include="html\uploads\shared\Tip-1-ve-Tip-2-diyabetli-Çocuk-ve-Adolesanlarda-beslenme-tedavisi-Kasım2020-2-1.pdf" />
+    <Content Include="html\uploads\shared\çölllyakkk.pdf" />
+    <Content Include="html\uploads\shared\Çölyak Hastalığı ve Beslenme İlişkisi[#1750520]-5089397.pdf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="itext7" Version="9.7.0" />
+    <PackageReference Include="LLamaSharp" Version="0.27.0" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.27.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.18" />
+    <PackageReference Include="Microsoft.AspNetCore.Authorization" Version="8.0.28" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.28">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.28" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.28">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="8.0.28" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" Version="8.0.28" />
+    <PackageReference Include="PDFtoImage" Version="5.3.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\uploads\" />
+  </ItemGroup>
+
+</Project>

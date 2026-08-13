@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriAI | Üye Ol</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" cross origin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/toast.css">
+</head>
+
+<body>
+
+    
+    <div class="background">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+
+    <div class="container">
+
+        
+        <div class="left-panel">
+
+            <img src="images/ChatGPT Image 20 Tem 2026 16_18_31.png" />
+
+            <h1>NutriAI</h1>
+
+            <p>
+                Sağlıklı yaşam yolculuğuna hoş geldin.
+                Dürüm ve Bulut ile beslenme artık çok daha kolay.
+            </p>
+
+        </div>
+
+        
+        <div class="right-panel">
+
+            <div class="form-box">
+
+                <h2>Üye Ol</h2>
+
+                <p>
+                    Yeni hesabını oluşturarak
+                    NutriAI dünyasına katıl.
+                </p>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+                    <input id="fullname" type="text" placeholder="Ad Soyad" autocomplete="off">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input id="email" type="email" placeholder="E-posta" autocomplete="off">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-at"></i>
+                    <input id="username" type="text" placeholder="Kullanıcı Adı" autocomplete="off">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input id="password" type="password" placeholder="Şifre" autocomplete="new-password">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input id="passwordAgain" type="password" placeholder="Şifre Tekrar" autocomplete="new-password">
+                </div>
+
+                <button id="registerBtn" class="register-btn">
+                    ÜYE OL
+                </button>
+
+                <div class="login-link">
+                    Zaten hesabın var mı?
+                    <a href="index.html">Giriş Yap</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script>
+
+        // NutriAI Aslı Polat
+
+        const registerBtn = document.getElementById("registerBtn");
+        const fullname = document.getElementById("fullname");
+        const email = document.getElementById("email");
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+        const passwordAgain = document.getElementById("passwordAgain");
+
+        registerBtn.addEventListener("click", function () {
+
+            
+            if (fullname.value.trim() === "") {
+                showToast("Lütfen ad soyad giriniz.", "error");
+                fullname.focus();
+                return;
+            }
+
+            
+            if (email.value.trim() === "") {
+                showToast("Lütfen e-posta adresinizi giriniz.", "error");
+                email.focus();
+                return;
+            }
+
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(email.value)) {
+                showToast("Geçerli bir e-posta adresi giriniz.", "error");
+                email.focus();
+                return;
+            }
+
+            
+            if (username.value.trim() === "") {
+                showToast("Lütfen kullanıcı adı giriniz.", "error");
+                username.focus();
+                return;
+            }
+
+            
+            if (password.value.trim() === "") {
+                showToast("Lütfen şifre giriniz.", "error");
+                password.focus();
+                return;
+            }
+
+            if (password.value.length < 8) {
+                showToast("Şifre en az 8 karakter olmalıdır.", "error");
+                password.focus();
+                return;
+            }
+
+            
+            if (passwordAgain.value.trim() === "") {
+                showToast("Şifreyi tekrar giriniz.", "error");
+                passwordAgain.focus();
+                return;
+            }
+
+            
+            if (password.value !== passwordAgain.value) {
+                showToast("Şifreler uyuşmuyor.", "error");
+                passwordAgain.focus();
+                return;
+            }
+
+            
+            registerBtn.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Oluşturuluyor...';
+
+            registerBtn.disabled = true;
+
+            fetch("/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    fullName: fullname.value.trim(),
+                    email: email.value.trim(),
+                    username: username.value.trim(),
+                    password: password.value
+                })
+            })
+                .then(res => res.json().then(data => ({ status: res.status, body: data })))
+                .then(result => {
+                    if (result.status === 200 && result.body.success) {
+                        showToast("Kayıt başarılı!", "success");
+                        setTimeout(() => {
+                            window.location.href = "index.html";
+                        }, 1200);
+                    } else {
+                        showToast(result.body.message || "Kayıt sırasında bir hata oluştu.", "error");
+                        registerBtn.innerHTML = "ÜYE OL";
+                        registerBtn.disabled = false;
+                    }
+                })
+                .catch(err => {
+                    showToast("Sunucuya bağlanılamadı: " + err.message, "error");
+                    registerBtn.innerHTML = "ÜYE OL";
+                    registerBtn.disabled = false;
+                });
+        });
+
+        
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                registerBtn.click();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
