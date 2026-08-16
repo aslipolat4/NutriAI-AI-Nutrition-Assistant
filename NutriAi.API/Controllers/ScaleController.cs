@@ -8,7 +8,7 @@ namespace NutriAi.API.Controllers
     {
         private static long _latestRaw = 0;
 
-        // ESP32 buraya RAW değerini gönderiyor
+        
         [HttpPost("weight")]
         public IActionResult ReceiveWeight([FromBody] ScaleData data)
         {
@@ -23,7 +23,6 @@ namespace NutriAi.API.Controllers
             });
         }
 
-        // JavaScript buradan son RAW değerini alacak
         [HttpGet("weight")]
         public IActionResult GetWeight()
         {
