@@ -32,10 +32,7 @@ namespace NutriAI.API.Controllers
             _env = env;
         }
 
-        // Statik dosyalar Program.cs'de "html" klasöründen sunuluyor (wwwroot DEĞİL).
-        // Önceden buradaki upload metodları "wwwroot/uploads/..." yazıyordu, bu yüzden
-        // yüklenen PDF'ler frontend'in beklediği /uploads/{userId}/{dosya} adresinde
-        // hiç görünmüyordu. Artık ikisi tutarlı.
+       
         private string GetUploadsRoot() => Path.Combine(_env.ContentRootPath, "html", "uploads");
 
         [HttpPost("ask")]
@@ -71,7 +68,7 @@ namespace NutriAI.API.Controllers
         [HttpPost("upload")]
         [Authorize]
         [Consumes("multipart/form-data")]
-        [RequestSizeLimit(50_000_000)] // 50 MB - 900MB gereksiz büyük bir DoS yüzeyiydi
+        [RequestSizeLimit(50_000_000)] 
         public async Task<IActionResult> Upload(List<IFormFile> files, [FromForm] string knowledgeUserId)
         {
             if (files == null || files.Count == 0)
@@ -116,11 +113,7 @@ namespace NutriAI.API.Controllers
             return Ok(results);
         }
 
-        // NOT: Bu uç, herkese açık paylaşılan bilgi tabanına (tüm kullanıcılar tarafından
-        // sorgulanabilir) PDF ekliyor. Önceden [Authorize] yorum satırındaydı, yani
-        // giriş yapmamış biri de sisteme kalıcı dosya yükleyebiliyordu. Sadece adminlerin
-        // paylaşılan kütüphaneye ekleme yapabilmesi gerektiği için auth zorunlu kılındı -
-        // rolünüz farklıysa (örn. ayrı bir "IsAdmin" alanı) buraya onu da ekleyebiliriz.
+   
         [HttpPost("upload-shared")]
         [Authorize]
         [RequestSizeLimit(50_000_000)]
@@ -250,10 +243,7 @@ namespace NutriAI.API.Controllers
                 await _db.SaveChangesAsync();
             }
 
-            // Önce ucuz/hızlı yerel kontrol: bariz bir selamlama ise AI sınıflandırma
-            // çağrısını (RequiresKnowledgeBaseAsync) hiç yapmadan direkt kısa cevap ver.
-            // Bariz olmayan durumlarda (örn. "kahvaltıda ne yesem" gibi konuşma diliyle
-            // yazılmış gerçek sorular) AI sınıflandırmasına devam edilir.
+           
             bool needsKnowledgeBase = GreetingGuard.IsCasualOrNonFood(question)
                 ? false
                 : await _cloudAiService.RequiresKnowledgeBaseAsync(question);
