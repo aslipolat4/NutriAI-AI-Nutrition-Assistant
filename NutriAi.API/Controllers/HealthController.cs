@@ -37,7 +37,7 @@ namespace NutriAI.API.Controllers
         [HttpPost("save")]
         public async Task<IActionResult> SaveHealthInfo([FromBody] HealthInfoRequest request)
         {
-            //  saçma değerlerin DB'ye girmesini engeller
+           
             if (request.HeightCm is < 50 or > 260)
                 return BadRequest(new { message = "Geçerli bir boy (cm) giriniz." });
             if (request.WeightKg is < 2 or > 400)
