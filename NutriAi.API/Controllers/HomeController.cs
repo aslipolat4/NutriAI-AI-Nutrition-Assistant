@@ -4,10 +4,10 @@ using NutriAIBackend;
 namespace NutriAI.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")] // taraıcı api/ nutrition olarak çağıracak
+    [Route("api/[controller]")] 
     public class NutritionController : ControllerBase
     {
-        // 1. sol menü makale listesi
+       
         [HttpGet("menu")]
         public IActionResult GetMenuStructure()
         {
