@@ -22,9 +22,7 @@ namespace NutriAI.API.Controllers
         private readonly IWebHostEnvironment _env;
         private readonly JwtService _jwtService;
 
-        // Tek constructor - üç bağımlılığı da burada alıyoruz.
-        // (Önceden iki ayrı constructor vardı, hangisi kullanılırsa diğerinin
-        // doldurmadığı alan null kalıyordu - bu, o riski ortadan kaldırıyor.)
+      
         public AuthController(AppDbContext db, IWebHostEnvironment env, JwtService jwtService)
         {
             _db = db;
@@ -79,8 +77,7 @@ namespace NutriAI.API.Controllers
             return Ok(new AuthResponse { Success = true, Message = "Giriş başarılı.", FullName = user.FullName, UserId = user.Id, ProfilePhotoPath = user.ProfilePhotoPath, Token = token, IsAdmin = user.IsAdmin });
         }
 
-        // Frontend'de: <a href="/api/auth/google-login">Google ile giriş yap</a>
-        // (fetch DEĞİL, gerçek sayfa yönlendirmesi olmalı çünkü Google'ın kendi sayfasına gidiyoruz)
+     
         [HttpGet("google-login")]
         public IActionResult GoogleLogin()
         {
@@ -97,9 +94,7 @@ namespace NutriAI.API.Controllers
             return Challenge(props, MicrosoftAccountDefaults.AuthenticationScheme);
         }
 
-        // Google/Microsoft kullanıcıyı doğruladıktan sonra buraya geri döner.
-        // index.html zaten ?externalLogin=1&name=...&userId=...&photo=... parametrelerini
-        // okuyup localStorage'a yazacak şekilde hazır - o yüzden aynı isimlerle döndürüyoruz.
+      
         [HttpGet("external-callback")]
         public async Task<IActionResult> ExternalCallback()
         {
@@ -121,9 +116,7 @@ namespace NutriAI.API.Controllers
                     FullName = name ?? email,
                     Email = email,
                     Username = await UniqueUsername(email.Split('@')[0]),
-                    // OAuth ile gelen kullanıcının şifresi yok. BCrypt.Verify boş/geçersiz
-                    // bir hash ile exception fırlatabildiği için rastgele, hiçbir zaman
-                    // eşleşmeyecek geçerli formatlı bir hash üretip kaydediyoruz.
+                 
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString())
                 };
                 _db.Users.Add(user);
@@ -152,7 +145,7 @@ namespace NutriAI.API.Controllers
             if (extension is not ".jpg" and not ".jpeg" and not ".png" and not ".webp")
                 return BadRequest(new { message = "Geçersiz dosya uzantısı." });
 
-            // Statik dosyalar "html" klasöründen sunuluyor, "wwwroot" değil
+         
             var folder = Path.Combine(
                 _env.ContentRootPath,
                 "html",
